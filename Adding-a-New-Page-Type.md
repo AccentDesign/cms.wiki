@@ -69,20 +69,20 @@ Your templ func to render the `Body` like:
 ```go
 package pages
 
-templ (t *PageTypeArticle) Body(p *Page) {
+templ (t *PageTypeArticle) Body(page *Page) {
 	<body class="grid gap-6 p-6 antialiased">
 		<header class="space-y-6">
 			<div class="space-y-1">
-				<h1 class="owl-h1">{ p.Title }</h1>
-				<div>{ p.Meta.Description }</div>
+				<h1 class="owl-h1">{ page.Title }</h1>
+				<div>{ page.Meta.Description }</div>
 			</div>
-			@p.Breadcrumb()
+			@page.Breadcrumb()
 		</header>
 		<main class="space-y-6">
 			<div>{ t.Name }</div>
 			<div>{ t.Company }</div>
 		</main>
-		@p.Footer()
+		@page.Footer()
 	</body>
 }
 ```
