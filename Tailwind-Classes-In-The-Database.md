@@ -3,11 +3,11 @@ You will need at some point to add the tailwind classes that are in the html con
 Below is an example sql query to list all css classes found in the `page_html` table:
 
 ```sql
-WITH cls_ext AS (
+WITH extracted AS (
     SELECT unnest(regexp_matches(html, 'class="([^"]*)"', 'g')) AS classes
     FROM page_html
 )
 SELECT DISTINCT unnest(string_to_array(classes, ' ')) AS class
-FROM cls_ext
+FROM extracted
 ORDER BY class;
 ```
