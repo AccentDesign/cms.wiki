@@ -4,7 +4,7 @@ The pageHandler function in the router.go file is responsible for rendering page
 
 #### 1. Cache Initialization:
 
-The cache is initialized using the go-cache library with a default expiration time of 5 minutes (pageCacheDuration) and a cleanup interval of 10 minutes:
+The cache is initialized with a default expiration time of 5 minutes (pageCacheDuration) and a cleanup interval of 10 minutes:
 
 ```go
 var (
