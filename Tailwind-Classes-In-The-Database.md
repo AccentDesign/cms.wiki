@@ -2,7 +2,7 @@ You will need at some point to add the tailwind classes that are in the html con
 
 Below is an example sql query to list all css classes found in the `page_html` table:
 
-```psql
+```sql
 WITH class_extraction AS (
     SELECT unnest(regexp_matches(html, 'class="([^"]*)"', 'g')) AS classes
     FROM page_html
