@@ -9,7 +9,7 @@ The cache is initialized using the go-cache library with a default expiration ti
 ```go
 var (
     pageCacheDuration = time.Minute * 5
-    pageCache         = cache.New(pageCacheDuration, 10*time.Minute)
+    pageCache         = NewCache[string, templ.Component](pageCacheDuration, 10*time.Minute)
 )
 ```
 
@@ -20,7 +20,7 @@ When a page request is received, the function first checks if the page’s HTML 
 ```go
 if html, found := pageCache.Get(path); found {
     c.Response().Header().Set("Cache-Control", fmt.Sprintf("public, max-age=%d", pageCacheDuration/time.Second))
-    return cc.RenderComponent(http.StatusOK, html.(templ.Component))
+    return cc.RenderComponent(http.StatusOK, html)
 }
 ```
 
@@ -35,7 +35,7 @@ If the page is not found in the cache, it is generated dynamically by:
 * Storing the rendered page’s HTML in the cache for future use:
 
 ```go
-pageCache.Set(path, html, cache.DefaultExpiration)
+pageCache.Set(path, html, pageCacheDuration)
 ```
 
 #### 4. No-Cache Pages:
