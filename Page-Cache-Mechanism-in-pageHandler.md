@@ -2,7 +2,7 @@ The pageHandler function in the router.go file is responsible for rendering page
 
 ## How the Cache Works
 
-### 1. Cache Initialization:
+#### 1. Cache Initialization:
 
 The cache is initialized using the go-cache library with a default expiration time of 5 minutes (pageCacheDuration) and a cleanup interval of 10 minutes:
 
@@ -13,7 +13,7 @@ var (
 )
 ```
 
-### 2. Cache Retrieval:
+#### 2. Cache Retrieval:
 
 When a page request is received, the function first checks if the page’s HTML is already cached:
 
@@ -26,7 +26,7 @@ if html, found := pageCache.Get(path); found {
 
 If a cached version is found, it is returned immediately to avoid redundant computations.
 
-### 3. Cache Miss:
+#### 3. Cache Miss:
 
 If the page is not found in the cache, it is generated dynamically by:
 
@@ -38,7 +38,7 @@ If the page is not found in the cache, it is generated dynamically by:
 pageCache.Set(path, html, cache.DefaultExpiration)
 ```
 
-### 4. No-Cache Pages:
+#### 4. No-Cache Pages:
 
 Pages marked with NoCache in the database bypass the cache and are served with HTTP headers to prevent caching:
 
@@ -60,7 +60,7 @@ if strings.Contains(c.Request().Header.Get("Cache-Control"), "no-cache") {
 }
 ```
 
-### Example of a Cache-Bypass Request
+#### Example of a Cache-Bypass Request
 
 Use the following curl command to bypass the cache for a specific page:
 
