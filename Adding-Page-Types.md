@@ -1,6 +1,8 @@
 For reference this is adding another like the `html` page type.
 
-## Define your table to store the data in a new migration file
+## Adding Your Page Type
+
+#### 1. Define your table to store the data in a new migration file
 
 Migrations are in: `pkg/storage/db/migrations`.
 
@@ -26,7 +28,7 @@ create trigger check_path_uniqueness
 
 Once done migrate the database to see your new table.
 
-## Add your sql to query the data
+#### 2. Add your sql to query the data
 
 Sql code is in: `pkg/storage/db/sqlc/page_type.sql`.
 
@@ -49,7 +51,7 @@ task gen:sqlc
 
 This will generate the golang code to query the data.
 
-## Add your new page type struct
+#### 3. Add your new page type struct
 
 Types defined in: `pkg/ui/pages/types.go`.
 
@@ -87,7 +89,7 @@ templ (t *PageTypeArticle) Body(page *Page) {
 }
 ```
 
-## Add the factory function to get the page type for the page
+#### 4. Add the factory function to get the page type for the page
 
 Factory code in: `pkg/pages/factory.go`.
 
