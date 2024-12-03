@@ -18,7 +18,9 @@ var (
 When a page request is received, the function first checks if the page’s HTML is already cached:
 
 ```go
-if html, found := pageCache.Get(path); found {
+cacheKey := path
+
+if html, found := pageCache.Get(cacheKey); found {
     c.Response().Header().Set("Cache-Control", fmt.Sprintf("public, max-age=%d", pageCacheDuration/time.Second))
     return cc.RenderComponent(http.StatusOK, html)
 }
@@ -35,7 +37,7 @@ If the page is not found in the cache, it is generated dynamically by:
 * Storing the rendered page’s HTML in the cache for future use:
 
 ```go
-pageCache.Set(path, html, pageCacheDuration)
+pageCache.Set(cacheKey, html, pageCacheDuration)
 ```
 
 #### 4. No-Cache Pages:
@@ -56,7 +58,7 @@ You can bypass the cache and force a fresh rendering of the page by sending a Ca
 
 ```go
 if strings.Contains(c.Request().Header.Get("Cache-Control"), "no-cache") {
-    pageCache.Delete(path)
+    pageCache.Delete(cacheKey)
 }
 ```
 
