@@ -1,6 +1,6 @@
 This is if you want to render different content based on user agent such as mobile or desktop:
 
-### Getting Started
+## Getting Started
 
 #### 1. First install a library to parse the user agent.
 
