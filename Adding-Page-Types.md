@@ -1,6 +1,6 @@
 For reference this is adding another like the `html` page type.
 
-## Adding Your Page Type
+## Getting Started
 
 #### 1. Define your table to store the data in a new migration file
 
