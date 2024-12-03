@@ -1,12 +1,14 @@
 This is if you want to render different content based on user agent such as mobile or desktop:
 
-### 1. First install a library to parse the user agent.
+### Getting Started
+
+#### 1. First install a library to parse the user agent.
 
 ```bash
 go get github.com/mileusna/useragent
 ```
 
-### 2. Update your page struct to hold the user agent
+#### 2. Update your page struct to hold the user agent
 
 ```go
 type Page struct {
@@ -15,7 +17,7 @@ type Page struct {
 }
 ```
 
-### 3. Parse the user agent in the pages router.go
+#### 3. Parse the user agent in the pages router.go
 
 Take care to set the cacheKey based on the user agent. An example below:
 
