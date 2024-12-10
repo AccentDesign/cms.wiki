@@ -7,4 +7,6 @@ set the image src on load:
 
 ```html
 <img _="init set me.src to window.pageData.featured_image" alt="Featured Image">
-``` 
+```
+
+This allows the use of the page data within static content.
