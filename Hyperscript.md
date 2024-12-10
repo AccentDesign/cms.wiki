@@ -6,7 +6,5 @@ pageData is a window var loaded from the Page struct as json. The following will
 set the image src on load:
 
 ```html
-<div _="on load set #featuredImage.src to window.pageData.featured_image">
-  <img id="featuredImage" alt="Featured Image">
-</div>
+<img _="init set me.src to window.pageData.featured_image" alt="Featured Image">
 ``` 
