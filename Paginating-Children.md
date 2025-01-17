@@ -8,8 +8,8 @@ We will keep it generic so that we can use it in other cases. If you dont want t
 
 ```go
 type Paginator[T any] struct {
-    Items []T
-    PageNum int
+    Items    []T
+    PageNum  int
     PageSize int
 }
 
