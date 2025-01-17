@@ -44,7 +44,7 @@ Update the `ui.pages.PageTypeListing` struct and its body func to use the new pa
 
 ```go
 type PageTypeListing struct {
-	Page     int
+	PageNum  int
 	PageSize int
 }
 ```
