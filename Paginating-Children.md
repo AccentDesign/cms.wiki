@@ -51,7 +51,7 @@ type PageTypeListing struct {
 
 ```go
 templ (t *PageTypeListing) Body(page *Page) {
-	{{ paginator := Paginator[Relation]{page.Children, t.Page, t.PageSize} }}
+	{{ paginator := Paginator[Relation]{page.Children, t.PageNum, t.PageSize} }}
 	<body class="bg-white text-black flex min-h-screen flex-col antialiased space-y-10">
 		@page.Header()
 		<main class="container mx-auto px-6 flex-grow">
@@ -68,10 +68,10 @@ templ (t *PageTypeListing) Body(page *Page) {
 		if paginator.TotalPages() > 1 {
 			<section class="container mx-auto px-6 flex">
 				if paginator.HasPrev() {
-					<a class="mr-auto" href={ templ.URL(fmt.Sprintf("?page=%d", t.Page-1)) }>Prev</a>
+					<a class="mr-auto" href={ templ.URL(fmt.Sprintf("?page=%d", t.PageNum-1)) }>Prev</a>
 				}
 				if paginator.HasNext() {
-					<a class="ml-auto" href={ templ.URL(fmt.Sprintf("?page=%d", t.Page+1)) }>Next</a>
+					<a class="ml-auto" href={ templ.URL(fmt.Sprintf("?page=%d", t.PageNum +1)) }>Next</a>
 				}
 			</section>
 		}
@@ -93,7 +93,7 @@ func handleGenericPageListing(c echo.Context, queries *dbx.Queries, page *dbx.Pa
 	}
 
 	return &pages.PageTypeListing{
-		Page:     pageNum,
+		PageNum:  pageNum,
 		PageSize: 3,
 	}, nil
 }
