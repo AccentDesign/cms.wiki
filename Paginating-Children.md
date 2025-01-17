@@ -2,7 +2,9 @@ Currently the children are just listed out to the page. you may want to use pagi
 
 ## Create Generic Paginator
 
-Create a generic paginator struct to show a subset of the pages children:
+Create a generic paginator struct to show a subset of the pages children.
+
+We will keep it generic so that we can use it in other cases. If you dont want this, use `[]Relation` as the type for Items:
 
 ```go
 type Paginator[T any] struct {
