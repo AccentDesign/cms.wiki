@@ -84,11 +84,10 @@ Finally update the handler func to pass the query params to use the paginator:
 
 ```go
 func handleGenericPageListing(c echo.Context, queries *dbx.Queries, page *dbx.Page) (pages.PageType, error) {
-	// Parse query parameter "page" with default value 1
 	pageStr := c.QueryParam("page")
 	pageNum, err := strconv.Atoi(pageStr)
 	if err != nil || pageNum < 1 {
-		pageNum = 1 // Default to 1 if the parameter is missing or invalid
+		pageNum = 1
 	}
 
 	return &pages.PageTypeListing{
