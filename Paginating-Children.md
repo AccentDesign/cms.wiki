@@ -71,7 +71,7 @@ templ (t *PageTypeListing) Body(page *Page) {
 					<a class="mr-auto" href={ templ.URL(fmt.Sprintf("?page=%d", t.PageNum-1)) }>Prev</a>
 				}
 				if paginator.HasNext() {
-					<a class="ml-auto" href={ templ.URL(fmt.Sprintf("?page=%d", t.PageNum +1)) }>Next</a>
+					<a class="ml-auto" href={ templ.URL(fmt.Sprintf("?page=%d", t.PageNum+1)) }>Next</a>
 				}
 			</section>
 		}
