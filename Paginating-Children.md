@@ -1,4 +1,4 @@
-Currently the children are just listed out to the page. you may want to use pagination.
+Currently the children are just listed out to the page. You may want to use pagination.
 
 ## Create Generic Paginator
 
